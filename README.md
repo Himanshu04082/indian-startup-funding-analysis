@@ -1,2 +1,224 @@
-# indian-startup-funding-analysis
-End-to-end Python analysis of 3,044 Indian startup funding records (2015–2019): data cleaning, entity resolution, and audited business insights.
+# Indian Startup Funding Analysis (2015–2019)
+
+This project analyzes 3,044 Indian startup funding records to determine where venture capital actually flowed between 2015 and 2019, how concentrated that flow was across sectors, cities, and stages, and how the market's behavior changed over time. The analysis shows a market that contracted sharply and grew more volatile — not one that "stayed flat" — with capital increasingly concentrated in a handful of sectors, cities, and investors. For a business stakeholder, this distinction matters: it changes how you'd read deal flow, benchmark ticket sizes, and time diligence against typical fundraising cycles.
+
+## 📊 Project at a Glance
+
+| | |
+|---|---|
+| **Analysis period** | 2015–2019 (source data spans 2015–2020; 2020 excluded from primary analysis) |
+| **Dataset size** | 3,044 records ([Kaggle: Indian Startup Funding Dataset](https://www.kaggle.com/datasets/sudalairajkumar/indian-startup-funding)) |
+| **Primary tools** | Python, Pandas, NumPy, Matplotlib, Seaborn, NetworkX, Jupyter Notebook |
+| **Main analytical areas** | Funding trends, sector analysis, city analysis, stage analysis, investor analysis, repeat-funding analysis, data-quality validation |
+| **Key deliverable** | [Case-study report (PDF)](Indian_Startup_Funding_Analysis_Case_Study.pdf) + [Executive Summary](reports/executive_summary.md) + [Data & Claim Audit](reports/data_and_claim_audit.md) |
+
+## 🎯 Business Problem
+
+The analysis is built around concrete questions a stakeholder would actually ask before acting on this kind of dataset:
+
+- How did startup funding change over time — did the market grow, shrink, or just change shape?
+- Which sectors attracted the most disclosed funding, and is that broad-based or driven by a handful of mega-deals?
+- Which cities dominated startup funding, and how does that vary by sector?
+- How did funding vary across investment stages, from Seed to Private Equity?
+- Which startups raised repeatedly, and how much time typically passes between rounds?
+- Which investors appeared most frequently across deals?
+- How concentrated was funding overall — among sectors, cities, and investors?
+- What data-quality limitations affect how these findings should be interpreted?
+
+## 🛠️ Tech Stack
+
+| Category | Tools |
+|---|---|
+| Language | Python |
+| Data manipulation | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Network analysis | NetworkX (co-investment network, appendix) |
+| Environment | Jupyter Notebook |
+
+## 🔄 Analytical Workflow
+
+```
+Raw Data
+   → Data Quality Audit
+   → Cleaning & Standardization
+   → Entity Resolution
+   → Validation
+   → Exploratory Data Analysis
+   → Business Insights
+   → Executive Summary
+```
+
+- **Data Quality Audit** — profiled the raw dataset for missing values, encoding artifacts, and inconsistent categories before any cleaning began.
+- **Cleaning & Standardization** — a single generic text-cleaning function applied to every column, plus date/amount parsing and sector/stage/city standardization.
+- **Entity Resolution** — normalized startup name variants (spelling, unicode, spacing) into a consistent `startup_key` so repeat-funding and investor analysis count each company once.
+- **Validation** — post-cleaning assertions confirm the cleaned dataset behaves as expected before analysis begins.
+- **Exploratory Data Analysis** — trend, sector, city, stage, investor, and repeat-funding analysis, run on the validated dataset.
+- **Business Insights** — findings translated into stakeholder-relevant language.
+- **Executive Summary** — every quantitative claim checked against a formal [claim audit](reports/data_and_claim_audit.md) before being included.
+
+## 🧹 Data Cleaning & Quality
+
+Real-world funding data doesn't arrive analysis-ready. This project treats cleaning as a first-class part of the analysis rather than a preliminary step to skip past:
+
+- **Missing funding amounts** — ~32% of records have no disclosed amount after cleaning. Rather than dropping these rows outright, the project keeps them for event counts and excludes them only from *disclosed-funding* totals — a distinction that turned out to change a headline finding (see Insights below).
+- **Date/amount cleaning** — inconsistent date formats and amount strings (including stray encoding artifacts that had silently corrupted values) were parsed and normalized.
+- **Encoding issues** — artifacts such as `\xc2\xa0` prefixes were corrupting startup names and, in some cases, silently nulling adjacent date and amount fields. A single generic text cleaner was applied across every column to fix this at the source rather than patching it downstream.
+- **Sector standardization** — literally-equivalent category variants (e.g., `E-Commerce` and `E-Commerce & M-Commerce platform`) were merged; low-count sector labels were excluded from "top sector" rankings (not deleted) below a documented 5-deal threshold, to avoid a 2-deal category distorting a ranking.
+- **Stage standardization** — funding-stage labels were cleaned to support a consistent Seed → Private Equity comparison.
+- **City standardization** — city labels were cleaned to support reliable city-level and sector × city aggregation.
+- **Startup name / entity resolution** — spelling and unicode variants of the same company (e.g., `Byju's` / `BYJU'S`, `Ola Cabs` / `Olacabs`) were merged via a dedicated `startup_key`, kept separate from the raw name fields for auditability.
+- **Investor normalization** — name variants for a handful of well-known top-tier investors were normalized to avoid splitting one firm's activity across multiple labels.
+- **Outlier review** — every record above a documented $2.5B threshold was individually investigated; flagged, original values were preserved rather than silently altered.
+
+These steps matter because several early conclusions in this project turned out to be wrong *specifically because of* an uncaught data-definition issue — not a coding error. A silent mismatch between "disclosed-funding deal count" and "recorded event count" affected six different functions and changed both the funding-trend interpretation and the #1 most-active-fundraiser ranking. Every metric in this project now explicitly states which of the two it's using.
+
+## 📈 Key Insights
+
+*(Every figure below is traced to a specific function and dataset scope in the [claim audit](reports/data_and_claim_audit.md).)*
+
+**1. The market contracted sharply and became more volatile — it did not stay flat.**
+Recorded funding events fell 88% (936 → 111) and disclosed-funding deals fell 84% (654 → 103) from 2015 to 2019. Total disclosed funding declined 33% ($8.67B → $5.79B) over the same period, with sharp year-to-year swings (-56%, +172%, -51%, +13%). Meanwhile, the median disclosed deal size grew roughly 8x ($1.5M → $12.0M) — fewer deals closed, and the ones that did were typically much larger.
+
+**2. E-Commerce's #1 sector ranking is concentrated, not broad.**
+E-Commerce recorded the highest disclosed total funding (~$8.9B) and has the highest mean-to-median deal-size ratio (14.6x) among sectors with enough deals (15+) to compare — the top 5 disclosed deals alone account for roughly 70% of the sector's total.
+
+**3. Bengaluru's dominance is sharper than a simple ranking suggests, and highly sector-specific.**
+Bengaluru's total disclosed funding is roughly 3x Mumbai's. A normalized sector × city view shows 77% of E-Commerce's tracked funding (within the top 6 cities) lands in Bengaluru alone, and 92% of FinTech's lands in Noida — both far more concentrated than Consumer Internet, which spreads more evenly.
+
+**4. "Private Equity" dominates disclosed capital in a way that contradicts the usual funding-stage narrative.**
+Records labeled "Private Equity" have *more* disclosed deals than Seed Funding (1,074 vs. 751) and account for roughly 79% of all disclosed funding (~$26.9B) — yet carry a modest $6.0M median ticket, well below Series C ($50.0M) or Series D ($65.0M). This suggests "Private Equity" functions as a broad catch-all label in the source data rather than a strict industry classification. The clearer early-to-late-stage funnel shows up within Series A → D specifically: median ticket grows from $3.5M to $65.0M, an ~18x gap.
+
+**5. Ola Cabs raised more often than any other company — a finding that required correct entity resolution to surface.**
+Ola Cabs has 9 recorded funding events (2015–2019), ahead of Aye Finance, Swiggy, and OYO Rooms (8 each). The raw data spells the company two ways — `Ola Cabs` and `Olacabs` — and only merging them via `startup_key` reveals the correct count; grouping by the raw string alone undercounts this to 8. Across startups with multiple recorded events, the median time between consecutive raises is about 9–10 months.
+
+**6. Sequoia Capital and Accel Partners lead deal participation.**
+Sequoia participated in 114 recorded deals across 81 startups; Accel in 81 deals across 61 startups — both well ahead of the next-most-active investor, and both the most connected firms in the co-investment network (appendix).
+
+## 🔍 Investor Analysis
+
+Investor figures in this project represent **deal participation** — how many recorded deals and distinct startups an investor's name appears against — not the investor's actual monetary contribution, since the source data doesn't disclose individual contribution amounts in multi-investor deals. By that measure, Sequoia Capital and Accel Partners are the most active participants in the 2015–2019 window and sit at the center of a NetworkX-built co-investment graph of investors who co-appear on the same recorded deals. This network view is included as supporting, appendix-level analysis — it reflects co-appearances within this dataset only, not a claim about the complete real-world VC ecosystem.
+
+## 📊 Visualizations
+
+![Funding Trend 2015–2019](reports/figures/funding_trend_three_panel.png)
+*Recorded events, disclosed-funding deals, and total disclosed funding, tracked as three separate series.*
+
+![Top Funded Sectors](reports/figures/top_sectors.png)
+*Sectors ranked by total disclosed funding, above the 5-deal ranking threshold.*
+
+![Sector–City Concentration](reports/figures/sector_city_heatmap_normalized.png)
+*Normalized view of where each sector's funding is concentrated by city.*
+
+![Funding by Stage](reports/figures/funding_by_stage.png)
+*Deal counts and median ticket size across funding stages, Seed → Private Equity.*
+
+![Mean vs. Median by Sector](reports/figures/mean_vs_median_by_sector.png)
+*Outlier sensitivity check — sectors where a few mega-deals skew the average.*
+
+![City-wise Funding](reports/figures/city_wise_funding.png)
+*Total disclosed funding by city.*
+
+![Top Investors](reports/figures/top_investors.png)
+*Investors ranked by deal participation, 2015–2019.*
+
+![Repeat Funding Events](reports/figures/repeat_funding_events.png)
+*Startups with the most recorded funding events in the window.*
+
+## 💡 Business Takeaways
+
+- **Funding concentration:** Capital did not spread evenly across the market — "Private Equity"-labeled deals alone account for ~79% of disclosed funding, indicating a small share of deal types drives the majority of capital deployed.
+- **Market maturity:** Falling event and deal counts alongside rising median ticket sizes point to a market consolidating around fewer, larger rounds rather than one that simply matured or stayed steady.
+- **Sector concentration:** E-Commerce's top-line ranking is driven disproportionately by its largest deals, not a broad base of similarly sized rounds — relevant when comparing sectors for deal-flow diversification.
+- **Geographic concentration:** Bengaluru's dominance is not uniform across sectors; its concentration in E-Commerce (77%) and Noida's in FinTech (92%) suggest city choice should be sector-specific, not a blanket assumption.
+- **Deal-size distribution:** The Series A → D progression, not the Seed-vs-PE comparison, is the cleaner benchmark for how ticket sizes actually grow with stage.
+- **Repeat fundraising:** A ~9–10 month median gap between a startup's consecutive raises is a reasonable planning benchmark for anticipating a portfolio company's next round.
+- **Investor ecosystem:** Sequoia Capital and Accel Partners' breadth of participation and network centrality suggest they function as recurring, well-connected co-investors in this market.
+
+## ⚠️ Limitations
+
+- **Missing funding amounts:** ~32% of records have no disclosed amount after cleaning; sector, city, and stage *totals* reflect disclosed-amount deals only — event *counts* are reported separately and don't share this restriction.
+- **Source-data quality:** The raw dataset required substantial correction (encoding artifacts, inconsistent categories, entity fragmentation) before its numbers could be trusted; some limitations, like a long tail of rare one-off sector labels, were not fully standardized.
+- **2020 exclusion:** 2020 records are retained in the cleaned dataset but excluded from all primary 2015–2019 analysis.
+- **Investor contribution ambiguity:** Individual investor contribution amounts are not available for multi-investor deals, so investor figures reflect participation, not capital deployed.
+- **Recorded events vs. disclosed-funding deals:** These two counts are never used interchangeably in this project, but the underlying "recorded funding events" reflect what the source dataset captured — not necessarily a startup's complete fundraising history.
+- **Investor normalization scope:** Name normalization covers only a handful of well-known top-tier investors, not full entity resolution across all investors.
+- **Judgment thresholds:** The $2.5B outlier-review threshold and the 5-deal sector-ranking threshold are both documented judgment calls, not derived statistically.
+
+## 📁 Repository Structure
+
+```
+Indian Startup Funding/
+├── README.md
+├── requirements.txt
+├── data/
+│   ├── raw/
+│   │   └── startup_funding.csv
+│   └── processed/
+│       └── startup_funding_clean.csv
+├── notebooks/
+│   └── analysis.ipynb                 # Full pipeline: audit → cleaning → validation → analysis → findings
+├── src/
+│   ├── data_cleaning.ipynb            # Cleaning functions, documented standalone
+│   └── analysis.ipynb                 # Analysis functions, documented standalone
+├── reports/
+│   ├── figures/                       # Saved chart images (.png); appendix charts prefixed appendix_
+│   ├── executive_summary.md           # Business-language findings & recommendations
+│   └── data_and_claim_audit.md        # Every claim, checked, before publishing
+└── Indian_Startup_Funding_Analysis_Case_Study.pdf
+```
+
+## 🚀 How to Run
+
+1. **Clone the repository**
+   ```bash
+   git clone <your-repo-url>
+   cd "Indian Startup Funding"
+   ```
+
+2. **Create a virtual environment**
+   ```bash
+   # macOS / Linux
+   python3 -m venv venv
+   source venv/bin/activate
+
+   # Windows
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+
+3. **Install requirements**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Open and run the notebook**
+   ```bash
+   jupyter notebook notebooks/analysis.ipynb
+   ```
+
+## 📄 Project Report
+
+- **Case study (PDF):** [`Indian_Startup_Funding_Analysis_Case_Study.pdf`](Indian_Startup_Funding_Analysis_Case_Study.pdf)
+- **Executive Summary:** [`reports/executive_summary.md`](reports/executive_summary.md)
+- **Data & Claim Audit:** [`reports/data_and_claim_audit.md`](reports/data_and_claim_audit.md)
+
+## 🎓 What I Learned
+
+- Writing cleaning logic that's applied consistently across every column, rather than patched in ad hoc per field.
+- Validating a dataset with explicit assertions before treating it as analysis-ready.
+- Distinguishing between two related but different metrics (recorded events vs. disclosed-funding deals) and tracking which one each chart actually uses.
+- Applying entity resolution to messy, real-world name variants so repeat-funding and investor counts aren't silently wrong.
+- Auditing my own prior findings with the same scrutiny applied to the raw data — and being willing to revise a headline conclusion when the numbers didn't support it.
+- Translating statistical findings (concentration ratios, mean-vs-median gaps) into business-relevant language for a non-technical stakeholder.
+- Building reproducible analysis where every figure in this README traces back to a specific function and dataset scope.
+
+## 🔮 Future Improvements
+
+- Re-implement the core analysis questions in SQL against a proper schema, as a second iteration.
+- Build an interactive Power BI dashboard for non-technical stakeholders.
+- Extend investor entity resolution beyond the current handful of top-tier firms.
+- Investigate whether "Private Equity" can be further disambiguated using an external cross-reference.
+
+## 👨‍💻 About
+
+This project was built as a portfolio piece to demonstrate a full, end-to-end data-analyst workflow — data-quality auditing, cleaning, entity resolution, exploratory analysis, and business storytelling — including revisiting and correcting my own earlier conclusions when a closer review didn't support them. I'm building toward Data Analyst / Data Science roles and welcome feedback on this project.
