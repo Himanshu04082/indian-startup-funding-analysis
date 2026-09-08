@@ -221,4 +221,6 @@ Indian Startup Funding/
 
 ## 👨‍💻 About
 
-This project was built as a portfolio piece to demonstrate a full, end-to-end data-analyst workflow — data-quality auditing, cleaning, entity resolution, exploratory analysis, and business storytelling — including revisiting and correcting my own earlier conclusions when a closer review didn't support them. I'm building toward Data Analyst / Data Science roles and welcome feedback on this project.
+I'm Himanshu, a Data Science student passionate about Data Analytics, Data Science & Business Intelligence. I work with Python, SQL, Power BI, Excel & Machine Learning to turn data into actionable insights.
+
+🚀 Currently building real-world projects and looking for Data Analyst / Data Science opportunities.
