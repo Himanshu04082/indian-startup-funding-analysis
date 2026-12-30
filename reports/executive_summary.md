@@ -20,14 +20,10 @@ project's own earlier conclusions.
 
 ## Key Findings
 
-**1. Funding activity contracted sharply and became more volatile — it did
-not "stay flat."** Recorded funding events fell 88% (936 → 111) and
-disclosed-funding deals fell 84% (654 → 103) from 2015 to 2019. Total
-disclosed funding declined 33% over the same period ($8.67B → $5.79B), with
-sharp year-to-year swings (-56%, +172%, -51%, +13%). At the same time, the
-median disclosed deal size grew roughly 8x ($1.5M in 2015 to $12.0M in 2019) —
-a shrinking, more volatile market in which the deals that did close were
-typically much larger.
+**1. This data cannot show whether the market grew or shrank.** Records fall
+from 936 (2015) to 111 (2019), with none for March 2019. [Tracxn](https://techcrunch.com/?p=1927861) reported $14.5B raised in 2019 (2018: $10.6B), and [Inc42](https://inc42.com/?p=186548) reported $12.7B over 766 deals.
+The drop reflects uneven source coverage, not the market. Yearly figures
+in this project describe the captured records only.
 
 **2. E-Commerce's #1 ranking by total funding is concentrated, not broad.**
 E-Commerce recorded the highest disclosed total funding (~$8.9B, after
@@ -86,8 +82,9 @@ changed several of the above conclusions.** Beyond the encoding-artifact and
 outlier issues addressed in cleaning, a silent "deal count" definition bug —
 counting only disclosed-funding deals when a chart claimed to count all
 recorded events — affected six different analyses. Fixing it changed the #1
-most-active-fundraiser ranking (Insight #5) and corrected the funding-trend
-interpretation from "flat" to "contracting and volatile" (Insight #1).
+most-active-fundraiser ranking (Insight #5) and corrected the
+yearly event counts. A later coverage check showed that no market trend can
+be claimed from this source (Insight #1).
 
 ## Business Recommendations
 
@@ -110,6 +107,8 @@ interpretation from "flat" to "contracting and volatile" (Insight #1).
 
 ## Limitations
 
+- Source coverage is very uneven across years. All-period shares lean towards
+  2015-2017, and years cannot be compared as market totals.
 - Funding amount is missing for ~32% of records after cleaning; sector,
   city, and stage *totals* reflect only disclosed-amount deals — event counts
   do not have this restriction and are reported separately throughout.

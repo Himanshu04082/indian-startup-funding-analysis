@@ -1,6 +1,6 @@
 # Indian Startup Funding Analysis (2015–2019)
 
-This project analyzes 3,044 Indian startup funding records to determine where venture capital actually flowed between 2015 and 2019, how concentrated that flow was across sectors, cities, and stages, and how the market's behavior changed over time. The analysis shows a market that contracted sharply and grew more volatile — not one that "stayed flat" — with capital increasingly concentrated in a handful of sectors, cities, and investors. For a business stakeholder, this distinction matters: it changes how you'd read deal flow, benchmark ticket sizes, and time diligence against typical fundraising cycles.
+This project analyzes 3,044 Indian startup funding records to determine where venture capital actually flowed between 2015 and 2019, how concentrated that flow was across sectors, cities, and stages, and how the market's behavior changed over time. The source's coverage is very uneven across years, so this project does **not** claim that the market grew or shrank. It describes how funding is distributed within the records the source captured.
 
 ## 📊 Project at a Glance
 
@@ -16,7 +16,7 @@ This project analyzes 3,044 Indian startup funding records to determine where ve
 
 The analysis is built around concrete questions a stakeholder would actually ask before acting on this kind of dataset:
 
-- How did startup funding change over time — did the market grow, shrink, or just change shape?
+- Is the source complete enough to compare funding across years?
 - Which sectors attracted the most disclosed funding, and is that broad-based or driven by a handful of mega-deals?
 - Which cities dominated startup funding, and how does that vary by sector?
 - How did funding vary across investment stages, from Seed to Private Equity?
@@ -76,8 +76,10 @@ These steps matter because several early conclusions in this project turned out 
 
 *(Every figure below is traced to a specific function and dataset scope in the [claim audit](reports/data_and_claim_audit.md).)*
 
-**1. The market contracted sharply and became more volatile — it did not stay flat.**
-Recorded funding events fell 88% (936 → 111) and disclosed-funding deals fell 84% (654 → 103) from 2015 to 2019. Total disclosed funding declined 33% ($8.67B → $5.79B) over the same period, with sharp year-to-year swings (-56%, +172%, -51%, +13%). Meanwhile, the median disclosed deal size grew roughly 8x ($1.5M → $12.0M) — fewer deals closed, and the ones that did were typically much larger.
+**1. The data cannot support a market-trend claim.**
+Records fall from 936 (2015) to 111 (2019), and 2019 has no March records at all. Outside sources show no such collapse: [Tracxn](https://techcrunch.com/?p=1927861) reported $14.5B raised in 2019 (2018: $10.6B), and [Inc42](https://inc42.com/?p=186548) reported $12.7B over 766 deals. The drop reflects what this source captured.
+
+![Source coverage by month](reports/figures/source_coverage_by_month.png)
 
 **2. E-Commerce's #1 sector ranking is concentrated, not broad.**
 E-Commerce recorded the highest disclosed total funding (~$8.9B) and has the highest mean-to-median deal-size ratio (14.6x) among sectors with enough deals (15+) to compare — the top 5 disclosed deals alone account for roughly 70% of the sector's total.
@@ -101,7 +103,7 @@ Investor figures in this project represent **deal participation** — how many r
 ## 📊 Visualizations
 
 ![Funding Trend 2015–2019](reports/figures/funding_trend_three_panel.png)
-*Recorded events, disclosed-funding deals, and total disclosed funding, tracked as three separate series.*
+*What the source captured each year. Coverage is uneven, so these are not market trends.*
 
 ![Top Funded Sectors](reports/figures/top_sectors.png)
 *Sectors ranked by total disclosed funding, above the 5-deal ranking threshold.*
@@ -127,7 +129,7 @@ Investor figures in this project represent **deal participation** — how many r
 ## 💡 Business Takeaways
 
 - **Funding concentration:** Capital did not spread evenly across the market — "Private Equity"-labeled deals alone account for ~79% of disclosed funding, indicating a small share of deal types drives the majority of capital deployed.
-- **Market maturity:** Falling event and deal counts alongside rising median ticket sizes point to a market consolidating around fewer, larger rounds rather than one that simply matured or stayed steady.
+- **Data coverage:** check how complete a source is before reading a trend from it.
 - **Sector concentration:** E-Commerce's top-line ranking is driven disproportionately by its largest deals, not a broad base of similarly sized rounds — relevant when comparing sectors for deal-flow diversification.
 - **Geographic concentration:** Bengaluru's dominance is not uniform across sectors; its concentration in E-Commerce (77%) and Noida's in FinTech (92%) suggest city choice should be sector-specific, not a blanket assumption.
 - **Deal-size distribution:** The Series A → D progression, not the Seed-vs-PE comparison, is the cleaner benchmark for how ticket sizes actually grow with stage.
@@ -137,6 +139,7 @@ Investor figures in this project represent **deal participation** — how many r
 ## ⚠️ Limitations
 
 - **Missing funding amounts:** ~32% of records have no disclosed amount after cleaning; sector, city, and stage *totals* reflect disclosed-amount deals only — event *counts* are reported separately and don't share this restriction.
+- **Uneven coverage:** later years are far less complete, so years cannot be compared as market totals. All-period shares also lean towards 2015–2017.
 - **Source-data quality:** The raw dataset required substantial correction (encoding artifacts, inconsistent categories, entity fragmentation) before its numbers could be trusted; some limitations, like a long tail of rare one-off sector labels, were not fully standardized.
 - **2020 exclusion:** 2020 records are retained in the cleaned dataset but excluded from all primary 2015–2019 analysis.
 - **Investor contribution ambiguity:** Individual investor contribution amounts are not available for multi-investor deals, so investor figures reflect participation, not capital deployed.

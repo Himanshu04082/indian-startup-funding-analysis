@@ -16,7 +16,7 @@ these is the point of doing this kind of audit in the first place.
 | QA check performed | Outcome |
 |---|---|
 | Recorded events vs. disclosed-funding deals kept separate everywhere | Fixed a silent conflation affecting 6 functions |
-| Every claim traced to a function + dataset scope | 20 claims checked, 2 rejected and rewritten, 18 confirmed |
+| Every claim traced to a function + dataset scope | 20 claims checked, 2 rejected, 4 restated after a coverage check |
 | Startup entity resolution (spelling/unicode variants) | e.g. `Byju's`/`BYJU'S`, `Ola Cabs`/`Olacabs` correctly merged |
 | Sector-taxonomy fragmentation reviewed | Literal-equivalent categories merged at the cleaning stage; low-n categories excluded from rankings, not deleted |
 | Downstream percentage re-checked after a taxonomy fix | Caught and corrected a stale figure (84% → 77%) |
@@ -26,11 +26,11 @@ Full detail on each item is below, for anyone who wants to verify a specific num
 
 | # | Claim | Supporting Metric | Dataset Scope | Valid? |
 |---|---|---|---|---|
-| 1 | Recorded events fell 88% (936→111), disclosed-funding deals fell 84% (654→103), 2015 vs 2019 | `funding_trend_by_year()` | 2015-2019, all records vs. disclosed-only | ✅ Yes |
-| 2 | Total (disclosed) funding fell 33% from 2015 ($8.67B) to 2019 ($5.79B) | `funding_trend_by_year()` | 2015-2019, disclosed only | ✅ Yes |
+| 1 | Recorded events in the source go from 936 (2015) to 111 (2019); disclosed deals from 654 to 103. **Not a market decline** | `funding_trend_by_year()` | 2015-2019, source records only | ⚠️ Restated after coverage check |
+| 2 | Disclosed funding in the source goes from $8.67B (2015) to $5.79B (2019). **Not a market decline** | `funding_trend_by_year()` | 2015-2019, source records only | ⚠️ Restated after coverage check |
 | 3 | ~~"Deal count fell 84% while total funding stayed roughly flat"~~ | — | — | ❌ **Rejected** — total funding declined 33%, not flat; superseded by claim #2 + #4 |
-| 4 | YoY total funding was highly volatile (-56%, +172%, -51%, +13%) | `yoy_funding_pct` | 2015-2019, disclosed only | ✅ Yes |
-| 5 | Median disclosed deal size grew 8x, $1.5M (2015) → $12.0M (2019) | `deal_size_by_year` | 2015-2019, disclosed only | ✅ Yes |
+| 4 | YoY changes in captured funding (-56%, +172%, -51%, +13%). **Not evidence of market volatility** | `yoy_funding_pct` | 2015-2019, source records only | ⚠️ Restated after coverage check |
+| 5 | Median captured deal goes from $1.5M to $12.0M. **May reflect missing small deals** | `deal_size_by_year` | 2015-2019, source records only | ⚠️ Restated after coverage check |
 | 6 | E-Commerce leads total disclosed funding (~$8.9B after merging "E-Commerce & M-Commerce platform") | `top_funded_sectors()` | 2015-2019, disclosed only, ≥5-deal threshold | ✅ Yes |
 | 7 | E-Commerce's mean-to-median deal-size ratio (14.6x) is the highest of any sector with 15+ disclosed deals | `mean_vs_median_by_sector()` | 2015-2019, disclosed only, ≥15-deal threshold | ✅ Yes |
 | 8 | 77% of E-Commerce's tracked funding (top-6-city view) lands in Bengaluru; 92% of FinTech's lands in Noida | `sector_city_matrix(normalize=True)` | 2015-2019, disclosed only, top 6 sectors/cities | ✅ Yes |
@@ -46,6 +46,13 @@ Full detail on each item is below, for anyone who wants to verify a specific num
 | 18 | "Online Marketplace," "B2B," and other <5-deal sector labels excluded from the sector ranking | `top_funded_sectors(min_deals=5)` | 2015-2019, disclosed only | ✅ Yes, documented as a threshold decision, not a deletion |
 | 19 | Swiggy's funding timeline chart spans 2015-2018 (not 2015-2019) | `startup_timeline()` | 2015-2019 window; no disclosed-amount Swiggy event exists in 2019 in this dataset | ✅ Yes, explicitly labeled in the chart title and caption |
 | 20 | Investor figures represent "funding across participated deals," not amount invested by that investor | `top_investors()` methodology note | All investor analysis | ✅ Yes — deliberate terminology correction, documented |
+
+## Coverage Check (supersedes earlier trend claims)
+
+Claims 1, 2, 4 and 5 matched the code but not the market. 2019 has only 111
+records and none for March. [Tracxn](https://techcrunch.com/?p=1927861) reported $14.5B raised in 2019 (2018: $10.6B), and [Inc42](https://inc42.com/?p=186548) reported $12.7B over 766 deals.
+Matching a number to a function does not show that the data is complete.
+The replacement wording for claim 3 below is also withdrawn.
 
 ## Summary of Rejected/Corrected Claims
 
