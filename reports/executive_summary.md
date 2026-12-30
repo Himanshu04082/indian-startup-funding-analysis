@@ -51,27 +51,16 @@ literal buyout-style PE classification, and should be read with that caveat.
 The clearer early-to-late-stage funnel is visible within the Series A→D
 progression specifically: median ticket grows from $3.5M to $65.0M, an ~18x gap.
 
-**5. Ola Cabs raised more often than any other company in this window — a
-finding that only emerged after fixing a real counting bug, and required
-correct entity resolution.** Ola Cabs has 9 recorded funding events
-(2015-2019), ahead of Aye Finance, Swiggy, and OYO Rooms (8 each). The raw
-data spells the company two ways — `Ola Cabs` (8 rows) and `Olacabs` (1 row,
-no space) — and the same normalization used to merge `Byju's` name variants
-correctly counts both as one company; grouping by the raw string alone would
-undercount this to 8. Separately, an earlier version of this analysis
-undercounted by dropping records with an undisclosed amount before counting
-events at all — a subtle bug that changed the actual #1 ranking, not just a
-number. Across all startups with multiple recorded events, the median time
-between consecutive raises is about 9-10 months.
+**5. Ola raised more often than any other company in this window.** It has 13
+recorded funding events, ahead of OYO Rooms (9) and Aye Finance, Paytm and
+Swiggy (8 each). The source spells it `Ola Cabs`, `Ola` and `Olacabs`; an alias
+table merges them. The median time between a company's consecutive recorded
+events is about 9-10 months.
 
-**6. Sequoia Capital and Accel Partners dominate deal participation and sit
-at the center of the co-investment network.** Sequoia participated in 114
-recorded deals across 81 startups; Accel in 81 deals across 61 startups —
-both far ahead of the next-most-active investor, and both the most widely
-connected in a network of investors who co-appear on the same recorded deals.
-(Scope note: this network reflects co-appearances in this dataset only, not a
-claim about the complete real-world VC ecosystem — treated as a supplementary,
-not primary, finding.)
+**6. Sequoia Capital and Accel Partners lead deal participation.** Sequoia is on
+121 recorded deals across 85 startups and Accel on 96 across 68. In the
+co-investment network, Sequoia is the most connected, followed by Kalaari
+Capital. (This reflects co-appearances in this dataset only.)
 
 **7. No meaningful seasonality exists in deal timing.** Recorded events
 (using all valid dated records, not just disclosed-amount ones) are fairly
@@ -95,8 +84,8 @@ be claimed from this source (Insight #1).
   weighing pipeline diversification against chasing headline deal sizes.
 - Bengaluru appears strategically important for startup sourcing and
   ecosystem access, particularly for E-Commerce specifically.
-- Sequoia Capital and Accel Partners' deal-participation breadth and network
-  centrality suggest they may be useful repeat co-investors.
+- Sequoia Capital and Accel Partners' deal-participation
+  breadth suggest they may be useful repeat co-investors.
 - Records labeled "Private Equity" in similar datasets should be treated with
   caution and cross-checked — the label may not mean what it usually implies.
 - Diligence depth and check-writing capacity should scale with stage, using
@@ -116,8 +105,8 @@ be claimed from this source (Insight #1).
   rather than a strict classification (see Finding 4).
 - Individual investor contribution amounts are not available for
   multi-investor deals.
-- Investor name normalization covers only a handful of well-known top-tier
-  firms and is not full entity resolution.
+- Investor name normalization covers only seven major investor
+  families and is not full entity resolution.
 - The long tail of rare, one-off raw sector labels was not standardized.
 - 2020 records (7 total) are excluded from all primary 2015-2019 analysis.
 - "Recorded funding events" reflect what this source captured, not

@@ -66,8 +66,8 @@ Real-world funding data doesn't arrive analysis-ready. This project treats clean
 - **Sector standardization** — literally-equivalent category variants (e.g., `E-Commerce` and `E-Commerce & M-Commerce platform`) were merged; low-count sector labels were excluded from "top sector" rankings (not deleted) below a documented 5-deal threshold, to avoid a 2-deal category distorting a ranking.
 - **Stage standardization** — funding-stage labels were cleaned to support a consistent Seed → Private Equity comparison.
 - **City standardization** — city labels were cleaned to support reliable city-level and sector × city aggregation.
-- **Startup name / entity resolution** — spelling and unicode variants of the same company (e.g., `Byju's` / `BYJU'S`, `Ola Cabs` / `Olacabs`) were merged via a dedicated `startup_key`, kept separate from the raw name fields for auditability.
-- **Investor normalization** — name variants for a handful of well-known top-tier investors were normalized to avoid splitting one firm's activity across multiple labels.
+- **Startup name / entity resolution** — spelling variants (e.g., `Byju's` / `BYJU'S`) are normalized into a `startup_key`, plus an explicit alias table for cases such as `Ola` / `Ola Cabs`.
+- **Investor normalization** — spelling variants for seven major investor families were grouped to avoid splitting one firm's activity across multiple labels.
 - **Outlier review** — every record above a documented $2.5B threshold was individually investigated; flagged, original values were preserved rather than silently altered.
 
 These steps matter because several early conclusions in this project turned out to be wrong *specifically because of* an uncaught data-definition issue — not a coding error. A silent mismatch between "disclosed-funding deal count" and "recorded event count" affected six different functions and changed both the funding-trend interpretation and the #1 most-active-fundraiser ranking. Every metric in this project now explicitly states which of the two it's using.
@@ -90,15 +90,15 @@ Bengaluru's total disclosed funding is roughly 3x Mumbai's. A normalized sector 
 **4. "Private Equity" dominates disclosed capital in a way that contradicts the usual funding-stage narrative.**
 Records labeled "Private Equity" have *more* disclosed deals than Seed Funding (1,074 vs. 751) and account for roughly 79% of all disclosed funding (~$26.9B) — yet carry a modest $6.0M median ticket, well below Series C ($50.0M) or Series D ($65.0M). This suggests "Private Equity" functions as a broad catch-all label in the source data rather than a strict industry classification. The clearer early-to-late-stage funnel shows up within Series A → D specifically: median ticket grows from $3.5M to $65.0M, an ~18x gap.
 
-**5. Ola Cabs raised more often than any other company — a finding that required correct entity resolution to surface.**
-Ola Cabs has 9 recorded funding events (2015–2019), ahead of Aye Finance, Swiggy, and OYO Rooms (8 each). The raw data spells the company two ways — `Ola Cabs` and `Olacabs` — and only merging them via `startup_key` reveals the correct count; grouping by the raw string alone undercounts this to 8. Across startups with multiple recorded events, the median time between consecutive raises is about 9–10 months.
+**5. Ola raised more often than any other company.**
+Ola has 13 recorded funding events (2015–2019), ahead of OYO Rooms (9) and Aye Finance, Paytm and Swiggy (8 each). The source records Ola three ways (`Ola Cabs`, `Ola`, `Olacabs`), merged through an alias table. Across companies with multiple events, the median time between consecutive raises is about 9–10 months.
 
 **6. Sequoia Capital and Accel Partners lead deal participation.**
-Sequoia participated in 114 recorded deals across 81 startups; Accel in 81 deals across 61 startups — both well ahead of the next-most-active investor, and both the most connected firms in the co-investment network (appendix).
+Sequoia participated in 121 recorded deals across 85 startups and Accel in 96 across 68. Sequoia is the most connected firm in the co-investment network (appendix), followed by Kalaari Capital.
 
 ## 🔍 Investor Analysis
 
-Investor figures in this project represent **deal participation** — how many recorded deals and distinct startups an investor's name appears against — not the investor's actual monetary contribution, since the source data doesn't disclose individual contribution amounts in multi-investor deals. By that measure, Sequoia Capital and Accel Partners are the most active participants in the 2015–2019 window and sit at the center of a NetworkX-built co-investment graph of investors who co-appear on the same recorded deals. This network view is included as supporting, appendix-level analysis — it reflects co-appearances within this dataset only, not a claim about the complete real-world VC ecosystem.
+Investor figures in this project represent **deal participation** — how many recorded deals and distinct startups an investor's name appears against — not the investor's actual monetary contribution, since the source data doesn't disclose individual contribution amounts in multi-investor deals. By that measure, Sequoia Capital and Accel Partners are the most active participants in the 2015–2019 window within a NetworkX-built co-investment graph of investors who co-appear on the same recorded deals. This network view is included as supporting, appendix-level analysis — it reflects co-appearances within this dataset only, not a claim about the complete real-world VC ecosystem.
 
 ## 📊 Visualizations
 
@@ -134,7 +134,7 @@ Investor figures in this project represent **deal participation** — how many r
 - **Geographic concentration:** Bengaluru's dominance is not uniform across sectors; its concentration in E-Commerce (77%) and Noida's in FinTech (92%) suggest city choice should be sector-specific, not a blanket assumption.
 - **Deal-size distribution:** The Series A → D progression, not the Seed-vs-PE comparison, is the cleaner benchmark for how ticket sizes actually grow with stage.
 - **Repeat fundraising:** A ~9–10 month median gap between a startup's consecutive raises is a reasonable planning benchmark for anticipating a portfolio company's next round.
-- **Investor ecosystem:** Sequoia Capital and Accel Partners' breadth of participation and network centrality suggest they function as recurring, well-connected co-investors in this market.
+- **Investor ecosystem:** Sequoia Capital and Accel Partners' breadth of participation suggest they function as recurring, well-connected co-investors in this market.
 
 ## ⚠️ Limitations
 
@@ -144,7 +144,7 @@ Investor figures in this project represent **deal participation** — how many r
 - **2020 exclusion:** 2020 records are retained in the cleaned dataset but excluded from all primary 2015–2019 analysis.
 - **Investor contribution ambiguity:** Individual investor contribution amounts are not available for multi-investor deals, so investor figures reflect participation, not capital deployed.
 - **Recorded events vs. disclosed-funding deals:** These two counts are never used interchangeably in this project, but the underlying "recorded funding events" reflect what the source dataset captured — not necessarily a startup's complete fundraising history.
-- **Investor normalization scope:** Name normalization covers only a handful of well-known top-tier investors, not full entity resolution across all investors.
+- **Investor normalization scope:** Name normalization covers only seven major investor families, not full entity resolution across all investors.
 - **Judgment thresholds:** The $2.5B outlier-review threshold and the 5-deal sector-ranking threshold are both documented judgment calls, not derived statistically.
 
 ## 📁 Repository Structure

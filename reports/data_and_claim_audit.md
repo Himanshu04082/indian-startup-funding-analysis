@@ -38,10 +38,10 @@ Full detail on each item is below, for anyone who wants to verify a specific num
 | 10 | ~~"Seed Funding has the most deals (751); Private Equity has far fewer (~1,070) but an ~18x/~200x larger median ticket ($65M)"~~ | — | — | ❌ **Rejected** — Private Equity actually has *more* disclosed deals (1,074) than Seed (751); the $65M median belongs to Series D, not Private Equity; superseded by claim #11 |
 | 11 | "Private Equity" is labeled on more disclosed deals than Seed (1,074 vs. 751) and carries ~79% of all disclosed funding (~$26.9B), despite a modest $6.0M median ticket — likely a broad catch-all label in the source data, not literal buyout PE | `funding_by_stage()` | 2015-2019, disclosed only | ✅ Yes |
 | 12 | Within the Series A→D progression specifically, median ticket grows from $3.5M (Series A) to $65.0M (Series D), an ~18x gap | `funding_by_stage()` | 2015-2019, disclosed only | ✅ Yes |
-| 13 | Ola Cabs has the most recorded funding events (9: 8 as "Ola Cabs" + 1 as "Olacabs", merged via `startup_key`), ahead of Aye Finance/Swiggy/OYO Rooms (8 each) | `repeat_funding_events()`, verified against raw `startup_name` breakdown | 2015-2019, ALL recorded events, entity-resolved | ✅ Yes — independently re-verified twice: once for the disclosed-vs-recorded bug (corrected), once for raw-name-vs-normalized-key grouping (confirmed 9 is correct; grouping by unnormalized name alone gives a misleading 8) |
-| 14 | Median time between a startup's consecutive recorded events is ~9-10 months | `time_between_events()` | 2015-2019, all events with a valid date | ✅ Yes |
-| 15 | Sequoia Capital (114 deals, 81 startups) and Accel Partners (81 deals, 61 startups) lead deal participation | `top_investors()` | 2015-2019, recorded events (investor field doesn't require disclosed amount) | ✅ Yes |
-| 16 | Sequoia Capital and Accel Partners are the most-connected nodes in the co-investment network | `build_coinvestment_graph()` | 2015-2019, recorded events; **scope-limited to this dataset's recorded co-appearances** | ✅ Yes, with explicit scope caveat; demoted to appendix |
+| 13 | Ola has the most recorded events (13: `Ola Cabs` 8, `Ola` 4, `Olacabs` 1), ahead of OYO Rooms (9) | `repeat_funding_events()` + `STARTUP_ALIASES` | 2015-2019, all recorded events | ✅ Updated after name fixes |
+| 14 | Median time between consecutive recorded events is 288 days (~9-10 months) | `time_between_events()` | 2015-2019, companies with 2+ events | ✅ Updated after name fixes |
+| 15 | Sequoia Capital (121 deals, 85 startups) and Accel Partners (96, 68) lead deal participation | `top_investors()` | 2015-2019, recorded events | ✅ Updated after name fixes |
+| 16 | Sequoia Capital is the most connected node (0.63), then Kalaari (0.58); Accel and Blume tie (0.53) | `nx.degree_centrality()` | 2015-2019, top 20 investors | ✅ Updated after name fixes |
 | 17 | No meaningful calendar-month seasonality, including no March (fiscal year-end) spike | `month_of_year_pattern()` | 2015-2019, **all recorded events** (corrected from an earlier disclosed-only version) | ✅ Yes |
 | 18 | "Online Marketplace," "B2B," and other <5-deal sector labels excluded from the sector ranking | `top_funded_sectors(min_deals=5)` | 2015-2019, disclosed only | ✅ Yes, documented as a threshold decision, not a deletion |
 | 19 | Swiggy's funding timeline chart spans 2015-2018 (not 2015-2019) | `startup_timeline()` | 2015-2019 window; no disclosed-amount Swiggy event exists in 2019 in this dataset | ✅ Yes, explicitly labeled in the chart title and caption |
@@ -77,23 +77,12 @@ One systemic bug was found and fixed across the whole notebook:
    from **disclosed-funding deals** (rows with a dollar amount), and every
    downstream chart/finding now states which one it's using.
 
-## Second-Round Verification (Ola Cabs Claim)
+## Name-Variant Correction (Ola)
 
-A second, independent review flagged the Ola Cabs = 9 claim as a possible
-stale-output inconsistency, since a naive recount from the raw `startup_name`
-column gives 8. This was investigated directly against the current CSV:
-
-- Grouping by the raw, unnormalized `startup_name` string: **8** (`Ola Cabs`
-  only — misses a 1-row spelling variant, `Olacabs`, dated 2015-04-08, $400M)
-- Grouping by `startup_key` (the entity-resolution key already used
-  throughout this project, e.g. for `Byju's`): **9** (correctly merges `Ola
-  Cabs` and `Olacabs` as the same company)
-
-**Conclusion: 9 is correct, and is now shown with an explicit breakdown in
-the notebook** (Section 22) so this is auditable rather than asserted. The
-discrepancy the second reviewer found was a genuine, useful catch — it
-revealed that this specific merge hadn't been made visible/auditable the way
-the `Byju's` merge already was, even though the underlying number was right.
+An earlier version reported 9 events for Ola and called it verified. It had
+only rechecked its own `startup_key`, which missed 4 rows recorded as `Ola`.
+The alias table now gives 13. A check must search for names the key does not
+already group.
 
 ## Third-Round Verification (E-Commerce/Bengaluru Concentration Claim)
 
