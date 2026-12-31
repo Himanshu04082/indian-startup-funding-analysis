@@ -161,8 +161,8 @@ indian-startup-funding-analysis/
 ├── notebooks/
 │   └── analysis.ipynb                 # Full pipeline: audit → cleaning → validation → analysis → findings
 ├── src/
-│   ├── data_cleaning.ipynb            # Cleaning functions, documented standalone
-│   └── analysis.ipynb                 # Analysis functions, documented standalone
+│   ├── cleaning.py                    # Cleaning pipeline (python -m src.cleaning)
+│   └── analysis.py                    # Analysis functions used by the notebook
 ├── reports/
 │   ├── figures/                       # Saved chart images (.png); appendix charts prefixed appendix_
 │   ├── executive_summary.md           # Business-language findings & recommendations
@@ -189,12 +189,17 @@ indian-startup-funding-analysis/
    venv\Scripts\activate
    ```
 
-3. **Install requirements**
+3. **Install requirements** (Python 3.12 or newer)
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Open and run the notebook**
+4. **Rebuild the cleaned dataset** (from the project root)
+   ```bash
+   python -m src.cleaning
+   ```
+
+5. **Open and run the notebook**
    ```bash
    jupyter notebook notebooks/analysis.ipynb
    ```

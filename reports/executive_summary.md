@@ -112,5 +112,5 @@ be claimed from this source (Insight #1).
 Every finding above passed a formal claim audit — see
 [`reports/data_and_claim_audit.md`](data_and_claim_audit.md) for the complete table,
 including the two claims from an earlier draft that were rejected and why.
-Full data cleaning and analysis code is in `src/data_cleaning.ipynb` and
-`src/analysis.ipynb`, reproducible end-to-end via `notebooks/analysis.ipynb`.
+Data cleaning and analysis code is in `src/cleaning.py` and
+`src/analysis.py`, reproducible end-to-end via `notebooks/analysis.ipynb`.
