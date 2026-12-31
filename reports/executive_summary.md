@@ -26,19 +26,13 @@ The drop reflects uneven source coverage, not the market. Yearly figures
 in this project describe the captured records only.
 
 **2. E-Commerce's #1 ranking by total funding is concentrated, not broad.**
-E-Commerce recorded the highest disclosed total funding (~$8.9B, after
-correctly merging a duplicate category label), and has the highest
-mean-to-median deal-size ratio (14.6x) among sectors with enough deals (15+)
-to compare meaningfully — a highly right-skewed distribution in which the top
-5 disclosed deals alone account for roughly 70% of the sector's total,
-rather than a broad base of similarly-sized deals.
+It has the highest disclosed total (~$10.2B) and mean-to-median ratio (16.4x,
+among sectors with 15+ disclosed deals). Its top 5 deals make up about 66%.
 
-**3. Bengaluru's dominance is sharper than a simple ranking suggests, and
-sector-specific.** Bengaluru's total disclosed funding is roughly 3x Mumbai's.
-A normalized sector-by-city view shows 77% of E-Commerce's tracked funding
-(within the top 6 cities) lands in Bengaluru alone, and 92% of FinTech's
-lands in Noida — both far more concentrated than Consumer Internet, which
-spreads more evenly.
+**3. Bengaluru leads, but Delhi NCR is close.** Bengaluru has 38% of
+disclosed funding, Delhi NCR 30% and Mumbai 15%. For E-Commerce (six Indian
+regions) Bengaluru has 56%, or 40% without the largest deal. FinTech's 87% in
+NCR falls to 18% without one $1B Paytm round.
 
 **4. "Private Equity" dominates disclosed capital in a way that contradicts
 the usual funding-stage narrative.** Records labeled "Private Equity" have
@@ -82,8 +76,7 @@ be claimed from this source (Insight #1).
 - Consumer Internet shows a broader funding-event base than E-Commerce, which
   is more concentrated around large rounds — a relevant distinction when
   weighing pipeline diversification against chasing headline deal sizes.
-- Bengaluru appears strategically important for startup sourcing and
-  ecosystem access, particularly for E-Commerce specifically.
+- Bengaluru and Delhi NCR are where most captured funding sits.
 - Sequoia Capital and Accel Partners' deal-participation
   breadth suggest they may be useful repeat co-investors.
 - Records labeled "Private Equity" in similar datasets should be treated with

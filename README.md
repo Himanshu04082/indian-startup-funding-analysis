@@ -65,7 +65,7 @@ Real-world funding data doesn't arrive analysis-ready. This project treats clean
 - **Encoding issues** — artifacts such as `\xc2\xa0` prefixes were corrupting startup names and, in some cases, silently nulling adjacent date and amount fields. A single generic text cleaner was applied across every column to fix this at the source rather than patching it downstream.
 - **Sector standardization** — literally-equivalent category variants (e.g., `E-Commerce` and `E-Commerce & M-Commerce platform`) were merged; low-count sector labels were excluded from "top sector" rankings (not deleted) below a documented 5-deal threshold, to avoid a 2-deal category distorting a ranking.
 - **Stage standardization** — funding-stage labels were cleaned to support a consistent Seed → Private Equity comparison.
-- **City standardization** — city labels were cleaned to support reliable city-level and sector × city aggregation.
+- **City standardization** — city labels are cleaned, Paytm is set to its Noida headquarters, and a `region` column combines Delhi NCR. Raw values are kept.
 - **Startup name / entity resolution** — spelling variants (e.g., `Byju's` / `BYJU'S`) are normalized into a `startup_key`, plus an explicit alias table for cases such as `Ola` / `Ola Cabs`.
 - **Investor normalization** — spelling variants for seven major investor families were grouped to avoid splitting one firm's activity across multiple labels.
 - **Outlier review** — every record above a documented $2.5B threshold was individually investigated; flagged, original values were preserved rather than silently altered.
@@ -82,10 +82,10 @@ Records fall from 936 (2015) to 111 (2019), and 2019 has no March records at all
 ![Source coverage by month](reports/figures/source_coverage_by_month.png)
 
 **2. E-Commerce's #1 sector ranking is concentrated, not broad.**
-E-Commerce recorded the highest disclosed total funding (~$8.9B) and has the highest mean-to-median deal-size ratio (14.6x) among sectors with enough deals (15+) to compare — the top 5 disclosed deals alone account for roughly 70% of the sector's total.
+E-Commerce has the highest disclosed total (~$10.2B) and the highest mean-to-median ratio (16.4x) among sectors with 15+ disclosed deals. Its top 5 deals make up about 66% of the total.
 
-**3. Bengaluru's dominance is sharper than a simple ranking suggests, and highly sector-specific.**
-Bengaluru's total disclosed funding is roughly 3x Mumbai's. A normalized sector × city view shows 77% of E-Commerce's tracked funding (within the top 6 cities) lands in Bengaluru alone, and 92% of FinTech's lands in Noida — both far more concentrated than Consumer Internet, which spreads more evenly.
+**3. Bengaluru leads, but Delhi NCR is close.**
+Bengaluru has 38% of disclosed funding, Delhi NCR 30% and Mumbai 15%. For E-Commerce (six Indian regions), Bengaluru has 56% and NCR 42%; without the largest deal Bengaluru's share is 40%. FinTech's 87% in NCR falls to 18% without one $1B Paytm round, so it is not a regional pattern.
 
 **4. "Private Equity" dominates disclosed capital in a way that contradicts the usual funding-stage narrative.**
 Records labeled "Private Equity" have *more* disclosed deals than Seed Funding (1,074 vs. 751) and account for roughly 79% of all disclosed funding (~$26.9B) — yet carry a modest $6.0M median ticket, well below Series C ($50.0M) or Series D ($65.0M). This suggests "Private Equity" functions as a broad catch-all label in the source data rather than a strict industry classification. The clearer early-to-late-stage funnel shows up within Series A → D specifically: median ticket grows from $3.5M to $65.0M, an ~18x gap.
@@ -130,8 +130,8 @@ Investor figures in this project represent **deal participation** — how many r
 
 - **Funding concentration:** Capital did not spread evenly across the market — "Private Equity"-labeled deals alone account for ~79% of disclosed funding, indicating a small share of deal types drives the majority of capital deployed.
 - **Data coverage:** check how complete a source is before reading a trend from it.
-- **Sector concentration:** E-Commerce's top-line ranking is driven disproportionately by its largest deals, not a broad base of similarly sized rounds — relevant when comparing sectors for deal-flow diversification.
-- **Geographic concentration:** Bengaluru's dominance is not uniform across sectors; its concentration in E-Commerce (77%) and Noida's in FinTech (92%) suggest city choice should be sector-specific, not a blanket assumption.
+- **Sector concentration:** E-Commerce's ranking is driven by its largest deals, so check totals with and without them.
+- **Geographic concentration:** Bengaluru and Delhi NCR hold about two thirds of disclosed funding in this dataset.
 - **Deal-size distribution:** The Series A → D progression, not the Seed-vs-PE comparison, is the cleaner benchmark for how ticket sizes actually grow with stage.
 - **Repeat fundraising:** A ~9–10 month median gap between a startup's consecutive raises is a reasonable planning benchmark for anticipating a portfolio company's next round.
 - **Investor ecosystem:** Sequoia Capital and Accel Partners' breadth of participation suggest they function as recurring, well-connected co-investors in this market.

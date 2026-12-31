@@ -31,10 +31,10 @@ Full detail on each item is below, for anyone who wants to verify a specific num
 | 3 | ~~"Deal count fell 84% while total funding stayed roughly flat"~~ | — | — | ❌ **Rejected** — total funding declined 33%, not flat; superseded by claim #2 + #4 |
 | 4 | YoY changes in captured funding (-56%, +172%, -51%, +13%). **Not evidence of market volatility** | `yoy_funding_pct` | 2015-2019, source records only | ⚠️ Restated after coverage check |
 | 5 | Median captured deal goes from $1.5M to $12.0M. **May reflect missing small deals** | `deal_size_by_year` | 2015-2019, source records only | ⚠️ Restated after coverage check |
-| 6 | E-Commerce leads total disclosed funding (~$8.9B after merging "E-Commerce & M-Commerce platform") | `top_funded_sectors()` | 2015-2019, disclosed only, ≥5-deal threshold | ✅ Yes |
-| 7 | E-Commerce's mean-to-median deal-size ratio (14.6x) is the highest of any sector with 15+ disclosed deals | `mean_vs_median_by_sector()` | 2015-2019, disclosed only, ≥15-deal threshold | ✅ Yes |
-| 8 | 77% of E-Commerce's tracked funding (top-6-city view) lands in Bengaluru; 92% of FinTech's lands in Noida | `sector_city_matrix(normalize=True)` | 2015-2019, disclosed only, top 6 sectors/cities | ✅ Yes |
-| 9 | Bengaluru's total disclosed funding is ~3x Mumbai's | `city_wise_funding()` | 2015-2019, disclosed only | ✅ Yes |
+| 6 | E-Commerce leads disclosed funding (~$10.2B, 207 deals) | `top_funded_sectors()` | 2015-2019, disclosed only | ✅ Updated after label fixes |
+| 7 | E-Commerce's mean-to-median ratio is 16.4x, highest among sectors with 15+ disclosed deals | `mean_vs_median_by_sector()` | 2015-2019, disclosed only | ✅ Updated after label fixes |
+| 8 | Within six Indian regions, Bengaluru has 56% of E-Commerce funding (40% without the largest deal); NCR has 87% of FinTech (18% without it) | sensitivity table | 2015-2019, disclosed only | ✅ Updated after label fixes |
+| 9 | Bengaluru has 38% of disclosed funding, Delhi NCR 30%, Mumbai 15% | `city_wise_funding()` | 2015-2019, disclosed only | ✅ Updated after label fixes |
 | 10 | ~~"Seed Funding has the most deals (751); Private Equity has far fewer (~1,070) but an ~18x/~200x larger median ticket ($65M)"~~ | — | — | ❌ **Rejected** — Private Equity actually has *more* disclosed deals (1,074) than Seed (751); the $65M median belongs to Series D, not Private Equity; superseded by claim #11 |
 | 11 | "Private Equity" is labeled on more disclosed deals than Seed (1,074 vs. 751) and carries ~79% of all disclosed funding (~$26.9B), despite a modest $6.0M median ticket — likely a broad catch-all label in the source data, not literal buyout PE | `funding_by_stage()` | 2015-2019, disclosed only | ✅ Yes |
 | 12 | Within the Series A→D progression specifically, median ticket grows from $3.5M (Series A) to $65.0M (Series D), an ~18x gap | `funding_by_stage()` | 2015-2019, disclosed only | ✅ Yes |
@@ -84,63 +84,10 @@ only rechecked its own `startup_key`, which missed 4 rows recorded as `Ola`.
 The alias table now gives 13. A check must search for names the key does not
 already group.
 
-## Third-Round Verification (E-Commerce/Bengaluru Concentration Claim)
+## Label and City Correction
 
-A third review flagged "77% of E-Commerce's funding lands in Bengaluru" as
-possibly stale, since the number had previously been published as 84%. This
-was investigated directly:
+Earlier versions reported 77% of E-Commerce in Bengaluru and 92% of FinTech in
+Noida, and verified both against the CSV. The CSV itself had Paytm rows in the
+wrong city and split Flipkart across sectors, and the FinTech figure was one
+deal. Claims are now checked with the largest deal removed.
 
-- The 84% figure was calculated **before** `E-Commerce & M-Commerce platform`
-  was merged into `E-Commerce` (a fix made during the second-round review, to
-  correct sector-taxonomy fragmentation).
-- Adding that one additional disclosed deal ($680M, recorded outside
-  Bengaluru) to the `E-Commerce` total diluted Bengaluru's share of the
-  merged category's funding.
-- Recalculating from the current, merged dataset: **76.7% ≈ 77%**, confirmed
-  directly from `sector_city_matrix(normalize=True)` and matching what the
-  chart itself displays.
-
-**Conclusion: this was a genuine stale claim, not a data problem.** The
-sector-taxonomy fix (correct) and the concentration percentage (previously
-stated) were made at different points in the review process and the
-downstream percentage was never recalculated after the taxonomy change. Every
-occurrence has been corrected to 77% (README, executive summary, this audit,
-notebook finding text, PDF, and DOCX), and this file now documents the root
-cause so the same class of error — a correct code fix whose *narrative
-consequences* elsewhere weren't propagated — can be checked for on any future
-change.
-
-## Fourth-Round Verification (Pipeline Consistency — Merge Location)
-
-A fourth review found that although the 77% figure itself was numerically
-correct, it depended on a merge (`E-Commerce & M-Commerce platform` →
-`E-Commerce`) applied as an **in-memory patch inside the analysis notebook**,
-not inside the cleaning pipeline. This meant `data/processed/startup_funding_clean.csv`
-— the file a reader would actually load independently — still contained the
-unmerged category (1 record: Paytm, 2015-09-29, Delhi, $680M), and
-recalculating straight from that CSV gave **83.5%**, not 77%.
-
-This was a genuine architectural inconsistency: the project had two slightly
-different definitions of "the cleaned dataset" — one on disk, one in the
-notebook's memory. **Fixed by moving the merge into `SECTOR_MAP` in both
-`src/data_cleaning.ipynb` and the main notebook's own embedded cleaning
-pipeline** (the main notebook is self-contained and writes its own copy of
-the CSV, so both needed the fix, not just one), removing the now-redundant
-in-memory patch, and regenerating the CSV from scratch.
-
-**Verified independently, directly from the regenerated CSV, with no
-notebook functions involved** — reproducing exactly what an interviewer
-loading the file fresh would see:
-
-```python
-import pandas as pd
-df = pd.read_csv("data/processed/startup_funding_clean.csv", parse_dates=["date"])
-print("E-Commerce & M-Commerce platform" in df["industry_vertical"].values)  # False
-# ... recompute the sector-city matrix from scratch ...
-# E-Commerce % by city: Bengaluru 76.7, Delhi 15.0, Gurugram 5.4, Mumbai 2.3, Noida 0.3, Pune 0.3
-```
-
-**Result: 76.7% ≈ 77%, confirmed from the file on disk.** There is now one
-source of truth: `data/processed/startup_funding_clean.csv` already reflects
-every cleaning decision (including this merge), and neither the main
-notebook nor `src/analysis.ipynb` patches categories after loading it.
