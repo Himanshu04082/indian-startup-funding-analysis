@@ -150,7 +150,7 @@ Investor figures in this project represent **deal participation** — how many r
 ## 📁 Repository Structure
 
 ```
-Indian Startup Funding/
+indian-startup-funding-analysis/
 ├── README.md
 ├── requirements.txt
 ├── data/
@@ -174,8 +174,8 @@ Indian Startup Funding/
 
 1. **Clone the repository**
    ```bash
-   git clone <(https://github.com/Himanshu04082/indian-startup-funding-analysis)>
-   cd "Indian Startup Funding"
+   git clone https://github.com/Himanshu04082/indian-startup-funding-analysis
+   cd indian-startup-funding-analysis
    ```
 
 2. **Create a virtual environment**
