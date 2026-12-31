@@ -160,7 +160,10 @@ indian-startup-funding-analysis/
 │       └── startup_funding_clean.csv
 ├── notebooks/
 │   └── analysis.ipynb                 # Full pipeline: audit → cleaning → validation → analysis → findings
+├── sql/
+│   └── queries.sql                    # 8 analysis queries (CTEs, window functions, joins)
 ├── src/
+│   ├── load_sqlite.py                 # Loads the clean data into SQLite and runs the queries
 │   ├── cleaning.py                    # Cleaning pipeline (python -m src.cleaning)
 │   └── analysis.py                    # Analysis functions used by the notebook
 ├── reports/
@@ -204,6 +207,14 @@ indian-startup-funding-analysis/
    jupyter notebook notebooks/analysis.ipynb
    ```
 
+## 🗄️ SQL Analysis
+
+[`sql/queries.sql`](sql/queries.sql) answers eight questions in SQLite using CTEs, window functions (`ROW_NUMBER`, `DENSE_RANK`, `LAG`) and joins: source coverage, regional share, top-deal concentration, median deal size, top startups per region, time between raises, active investors and investor pairs.
+
+```bash
+python -m src.load_sqlite
+```
+
 ## 📄 Project Report
 
 - **Case study (PDF):** [`Indian_Startup_Funding_Analysis_Case_Study.pdf`](Indian_Startup_Funding_Analysis_Case_Study.pdf)
@@ -222,7 +233,6 @@ indian-startup-funding-analysis/
 
 ## 🔮 Future Improvements
 
-- Re-implement the core analysis questions in SQL against a proper schema, as a second iteration.
 - Build an interactive Power BI dashboard for non-technical stakeholders.
 - Extend investor entity resolution beyond the current handful of top-tier firms.
 - Investigate whether "Private Equity" can be further disambiguated using an external cross-reference.
