@@ -8,9 +8,23 @@ This project analyzes 3,044 Indian startup funding records to determine where ve
 |---|---|
 | **Analysis period** | 2015–2019 (source data spans 2015–2020; 2020 excluded from primary analysis) |
 | **Dataset size** | 3,044 records ([Kaggle: Indian Startup Funding Dataset](https://www.kaggle.com/datasets/sudalairajkumar/indian-startup-funding)) |
-| **Primary tools** | Python, Pandas, NumPy, Matplotlib, Seaborn, NetworkX, Jupyter Notebook |
+| **Primary tools** | Python, Pandas, NumPy, Matplotlib, Seaborn, NetworkX, Jupyter Notebook, SQL (SQLite), Power BI |
 | **Main analytical areas** | Funding trends, sector analysis, city analysis, stage analysis, investor analysis, repeat-funding analysis, data-quality validation |
 | **Key deliverable** | [Case-study report (PDF)](Indian_Startup_Funding_Analysis_Case_Study.pdf) + [Executive Summary](reports/executive_summary.md) + [Data & Claim Audit](reports/data_and_claim_audit.md) |
+
+## 📺 Power BI Dashboard
+
+A two-page dashboard ([`startup_funding.pbix`](dashboard/startup_funding.pbix), opens in Power BI Desktop).
+
+**Funding Overview:** total and median funding, top regions, sectors and investors, with year, region and sector filters.
+
+![Funding Overview](dashboard/dashboard.png)
+
+**Data Quality:** records per month, share of deals with a disclosed amount, and the largest deals. It shows why years should not be compared as market trends.
+
+![Data Quality](dashboard/dashboard_quality.png)
+
+---
 
 ## 🎯 Business Problem
 
@@ -32,6 +46,8 @@ The analysis is built around concrete questions a stakeholder would actually ask
 | Language | Python |
 | Data manipulation | Pandas, NumPy |
 | Visualization | Matplotlib, Seaborn |
+| SQL | SQLite |
+| Dashboard | Power BI |
 | Network analysis | NetworkX (co-investment network, appendix) |
 | Environment | Jupyter Notebook |
 
@@ -160,6 +176,10 @@ indian-startup-funding-analysis/
 │       └── startup_funding_clean.csv
 ├── notebooks/
 │   └── analysis.ipynb                 # Full pipeline: audit → cleaning → validation → analysis → findings
+├── dashboard/
+│   ├── startup_funding.pbix           # Two-page Power BI dashboard
+│   ├── funding.csv, deal_investors.csv  # Tables it loads (python -m src.export_powerbi)
+│   └── dashboard.png, dashboard_quality.png
 ├── sql/
 │   └── queries.sql                    # 8 analysis queries (CTEs, window functions, joins)
 ├── src/
@@ -233,7 +253,6 @@ python -m src.load_sqlite
 
 ## 🔮 Future Improvements
 
-- Build an interactive Power BI dashboard for non-technical stakeholders.
 - Extend investor entity resolution beyond the current handful of top-tier firms.
 - Investigate whether "Private Equity" can be further disambiguated using an external cross-reference.
 
