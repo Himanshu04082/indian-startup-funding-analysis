@@ -15,6 +15,7 @@ SQL_PATH = ROOT / "sql" / "queries.sql"
 
 def build_database(db_path=DB_PATH):
     deals = pd.read_csv(CLEAN_PATH)
+    deals = deals[deals["is_startup"]].copy()  # investment firms are not startup funding
     deals.insert(0, "deal_id", range(1, len(deals) + 1))
 
     # one row per (deal, investor), so investor questions can be answered with a JOIN

@@ -93,18 +93,18 @@ These steps matter because several early conclusions in this project turned out 
 *(Every figure below is traced to a specific function and dataset scope in the [claim audit](reports/data_and_claim_audit.md).)*
 
 **1. The data cannot support a market-trend claim.**
-Records fall from 936 (2015) to 111 (2019), and 2019 has no March records at all. Outside sources show no such collapse: [Tracxn](https://techcrunch.com/?p=1927861) reported $14.5B raised in 2019 (2018: $10.6B), and [Inc42](https://inc42.com/?p=186548) reported $12.7B over 766 deals. The drop reflects what this source captured.
+Records fall from 936 (2015) to 110 (2019), and 2019 has no March records at all. Outside sources show no such collapse: [Tracxn](https://techcrunch.com/?p=1927861) reported $14.5B raised in 2019 (2018: $10.6B), and [Inc42](https://inc42.com/?p=186548) reported $12.7B over 766 deals. The drop reflects what this source captured.
 
 ![Source coverage by month](reports/figures/source_coverage_by_month.png)
 
 **2. E-Commerce's #1 sector ranking is concentrated, not broad.**
-E-Commerce has the highest disclosed total (~$10.2B) and the highest mean-to-median ratio (16.4x) among sectors with 15+ disclosed deals. Its top 5 deals make up about 66% of the total.
+E-Commerce has the highest disclosed total (~$10.2B) and the highest mean-to-median ratio (16.3x) among sectors with 15+ disclosed deals. Its top 5 deals make up about 66% of the total.
 
 **3. Bengaluru leads, but Delhi NCR is close.**
-Bengaluru has 38% of disclosed funding, Delhi NCR 30% and Mumbai 15%. For E-Commerce (six Indian regions), Bengaluru has 56% and NCR 42%; without the largest deal Bengaluru's share is 40%. FinTech's 87% in NCR falls to 18% without one $1B Paytm round, so it is not a regional pattern.
+Bengaluru has 39.9% of disclosed funding, Delhi NCR 31.5% and Mumbai 11.5%. For E-Commerce (six Indian regions), Bengaluru has 56% and NCR 42%; without the largest deal Bengaluru's share is 41%. FinTech's 87% in NCR falls to 18% without one $1B Paytm round, so it is not a regional pattern.
 
 **4. "Private Equity" dominates disclosed capital in a way that contradicts the usual funding-stage narrative.**
-Records labeled "Private Equity" have *more* disclosed deals than Seed Funding (1,074 vs. 751) and account for roughly 79% of all disclosed funding (~$26.9B) — yet carry a modest $6.0M median ticket, well below Series C ($50.0M) or Series D ($65.0M). This suggests "Private Equity" functions as a broad catch-all label in the source data rather than a strict industry classification. The clearer early-to-late-stage funnel shows up within Series A → D specifically: median ticket grows from $3.5M to $65.0M, an ~18x gap.
+Records labeled "Private Equity" have *more* disclosed deals than Seed Funding (1,070 vs. 751) and account for roughly 79% of all disclosed funding (~$25.8B) — yet carry a modest $5.9M median ticket, well below Series C ($50.0M) or Series D ($65.0M). This suggests "Private Equity" functions as a broad catch-all label in the source data rather than a strict industry classification. The clearer early-to-late-stage funnel shows up within Series A → D specifically: median ticket grows from $3.5M to $65.0M, an ~18x gap.
 
 **5. Ola raised more often than any other company.**
 Ola has 13 recorded funding events (2015–2019), ahead of OYO Rooms (9) and Aye Finance, Paytm and Swiggy (8 each). The source records Ola three ways (`Ola Cabs`, `Ola`, `Olacabs`), merged through an alias table. Across companies with multiple events, the median time between consecutive raises is about 9–10 months.
@@ -155,6 +155,7 @@ Investor figures in this project represent **deal participation** — how many r
 ## ⚠️ Limitations
 
 - **Missing funding amounts:** ~32% of records have no disclosed amount after cleaning; sector, city, and stage *totals* reflect disclosed-amount deals only — event *counts* are reported separately and don't share this restriction.
+- **Non-startup rows:** five investment or financial firms in the source are flagged and excluded from the analysis.
 - **Uneven coverage:** later years are far less complete, so years cannot be compared as market totals. All-period shares also lean towards 2015–2017.
 - **Source-data quality:** The raw dataset required substantial correction (encoding artifacts, inconsistent categories, entity fragmentation) before its numbers could be trusted; some limitations, like a long tail of rare one-off sector labels, were not fully standardized.
 - **2020 exclusion:** 2020 records are retained in the cleaned dataset but excluded from all primary 2015–2019 analysis.
@@ -180,6 +181,8 @@ indian-startup-funding-analysis/
 │   ├── startup_funding.pbix           # Two-page Power BI dashboard
 │   ├── funding.csv, deal_investors.csv  # Tables it loads (python -m src.export_powerbi)
 │   └── dashboard.png, dashboard_quality.png
+├── tests/
+│   └── test_cleaning.py               # Checks for the data problems found in review (python -m pytest)
 ├── sql/
 │   └── queries.sql                    # 8 analysis queries (CTEs, window functions, joins)
 ├── src/
@@ -226,6 +229,12 @@ indian-startup-funding-analysis/
    ```bash
    jupyter notebook notebooks/analysis.ipynb
    ```
+
+## ✅ Tests
+
+```bash
+python -m pytest
+```
 
 ## 🗄️ SQL Analysis
 

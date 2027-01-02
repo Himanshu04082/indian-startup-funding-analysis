@@ -48,6 +48,7 @@ def clean_dates(series):
 
 def clean_amount(series):
     s = series.astype(str).str.replace(",", "", regex=False).str.replace("$", "", regex=False)
+    s = s.str.replace("+", "", regex=False)  # "14,342,000+" is a real amount
     s = s.str.strip().str.lower()
     s = s.replace({"undisclosed": np.nan, "unknown": np.nan, "nan": np.nan, "n/a": np.nan, "-": np.nan})
     return pd.to_numeric(s, errors="coerce")
@@ -82,6 +83,10 @@ SECTOR_MAP = {
 STAGE_MAP = {
     "seed funding": "Seed Funding", "seed": "Seed Funding", "seed round": "Seed Funding",
     "seed funding round": "Seed Funding",
+    "privateequity": "Private Equity", "debt-funding": "Debt Funding", "debt": "Debt Funding",
+    "pre series a": "Pre-Series A", "series b (extension)": "Series B",
+    "angel": "Seed/Angel Funding", "angel round": "Seed/Angel Funding",
+    "angel funding": "Seed/Angel Funding", "crowd funding": "Crowd Funding",
     "seed/ angel funding": "Seed/Angel Funding", "seed / angel funding": "Seed/Angel Funding",
     "seed/angel funding": "Seed/Angel Funding", "seed / angle funding": "Seed/Angel Funding",
     "angel / seed funding": "Seed/Angel Funding",
@@ -103,6 +108,9 @@ CITY_MAP = {
     "ahemadabad": "Ahmedabad", "ahemdabad": "Ahmedabad", "ahmedabad": "Ahmedabad",
     "bhubneswar": "Bhubaneswar", "bhubaneswar": "Bhubaneswar",
     "kolkatta": "Kolkata", "kolkata": "Kolkata", "kormangala": "Bengaluru",
+    "nw delhi": "Delhi", "andheri": "Mumbai", "chembur": "Mumbai", "taramani": "Chennai",
+    "sfo": "San Francisco", "us": "USA", "usa": "USA", "san jose,": "San Jose",
+    "missourie": "Missouri",
 }
 
 
@@ -132,6 +140,11 @@ def resolve_startup_entity(series):
     name = series.str.strip().str.strip('"')
     key = name.str.lower().str.replace(r"[^a-z0-9]", "", regex=True).replace(STARTUP_ALIASES)
     return name, key
+
+
+# Rows where the "startup" is an investment or established financial firm, so the amount
+# is not startup funding (the source's own sub-vertical says so for the first four).
+NON_STARTUPS = {"truenorth", "alteriacapital", "piventures", "epiqcapital", "edelweiss"}
 
 
 SUSPICIOUS_THRESHOLD = 2_500_000_000  # just above Flipkart/Paytm's largest verified rounds
@@ -173,7 +186,7 @@ FINAL_COLS = [
     "date", "year", "month", "month_num",
     "startup_name_raw", "startup_name", "startup_key",
     "industry_vertical_raw", "industry_vertical", "sub_vertical_raw",
-    "city_raw", "city", "region",
+    "city_raw", "city", "region", "is_startup",
     "investors_raw", "investors",
     "funding_stage_raw", "funding_stage",
     "amount_usd_original", "amount_usd", "is_flagged_outlier", "outlier_reason",
@@ -235,6 +248,7 @@ def run_pipeline(raw_path=RAW_PATH, clean_path=CLEAN_PATH):
     df = apply_company_overrides(df)
 
     df = flag_outliers(df)
+    df["is_startup"] = ~df["startup_key"].isin(NON_STARTUPS)
 
     df["investors"] = df["investors_raw"]
 

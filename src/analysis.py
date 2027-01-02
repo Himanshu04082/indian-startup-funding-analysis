@@ -18,7 +18,8 @@ def load_data(path=CLEAN_PATH):
     # at the source, in cleaning.py SECTOR_MAP -- not patched here. This keeps
     # one source of truth: the CSV on disk already reflects the merged categories.
     df_clean = pd.read_csv(path, parse_dates=["date"])
-    df_analysis = df_clean[df_clean["year"].between(ANALYSIS_START_YEAR, ANALYSIS_END_YEAR)].copy()
+    df_analysis = df_clean[df_clean["year"].between(ANALYSIS_START_YEAR, ANALYSIS_END_YEAR)
+                           & df_clean["is_startup"]].copy()
     return df_clean, df_analysis
 
 

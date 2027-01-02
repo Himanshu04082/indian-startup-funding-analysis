@@ -26,17 +26,17 @@ Full detail on each item is below, for anyone who wants to verify a specific num
 
 | # | Claim | Supporting Metric | Dataset Scope | Valid? |
 |---|---|---|---|---|
-| 1 | Recorded events in the source go from 936 (2015) to 111 (2019); disclosed deals from 654 to 103. **Not a market decline** | `funding_trend_by_year()` | 2015-2019, source records only | ⚠️ Restated after coverage check |
-| 2 | Disclosed funding in the source goes from $8.67B (2015) to $5.79B (2019). **Not a market decline** | `funding_trend_by_year()` | 2015-2019, source records only | ⚠️ Restated after coverage check |
+| 1 | Recorded events in the source go from 936 (2015) to 110 (2019); disclosed deals from 654 to 103. **Not a market decline** | `funding_trend_by_year()` | 2015-2019, source records only | ⚠️ Restated after coverage check |
+| 2 | Disclosed funding in the source goes from $8.67B (2015) to $5.66B (2019). **Not a market decline** | `funding_trend_by_year()` | 2015-2019, source records only | ⚠️ Restated after coverage check |
 | 3 | ~~"Deal count fell 84% while total funding stayed roughly flat"~~ | — | — | ❌ **Rejected** — total funding declined 33%, not flat; superseded by claim #2 + #4 |
-| 4 | YoY changes in captured funding (-56%, +172%, -51%, +13%). **Not evidence of market volatility** | `yoy_funding_pct` | 2015-2019, source records only | ⚠️ Restated after coverage check |
+| 4 | YoY changes in captured funding (-56%, +160%, -55%, +26%). **Not evidence of market volatility** | `yoy_funding_pct` | 2015-2019, source records only | ⚠️ Restated after coverage check |
 | 5 | Median captured deal goes from $1.5M to $12.0M. **May reflect missing small deals** | `deal_size_by_year` | 2015-2019, source records only | ⚠️ Restated after coverage check |
-| 6 | E-Commerce leads disclosed funding (~$10.2B, 207 deals) | `top_funded_sectors()` | 2015-2019, disclosed only | ✅ Updated after label fixes |
-| 7 | E-Commerce's mean-to-median ratio is 16.4x, highest among sectors with 15+ disclosed deals | `mean_vs_median_by_sector()` | 2015-2019, disclosed only | ✅ Updated after label fixes |
-| 8 | Within six Indian regions, Bengaluru has 56% of E-Commerce funding (40% without the largest deal); NCR has 87% of FinTech (18% without it) | sensitivity table | 2015-2019, disclosed only | ✅ Updated after label fixes |
-| 9 | Bengaluru has 38% of disclosed funding, Delhi NCR 30%, Mumbai 15% | `city_wise_funding()` | 2015-2019, disclosed only | ✅ Updated after label fixes |
+| 6 | E-Commerce leads disclosed funding (~$10.2B, 208 deals) | `top_funded_sectors()` | 2015-2019, disclosed only | ✅ Updated after label fixes |
+| 7 | E-Commerce's mean-to-median ratio is 16.3x, highest among sectors with 15+ disclosed deals | `mean_vs_median_by_sector()` | 2015-2019, disclosed only | ✅ Updated after label fixes |
+| 8 | Within six Indian regions, Bengaluru has 56% of E-Commerce funding (41% without the largest deal); NCR has 87% of FinTech (18% without it) | sensitivity table | 2015-2019, disclosed only | ✅ Updated after label fixes |
+| 9 | Bengaluru has 39.9% of disclosed funding, Delhi NCR 31.5%, Mumbai 11.5% | `city_wise_funding()` | 2015-2019, disclosed only | ✅ Updated after label fixes |
 | 10 | ~~"Seed Funding has the most deals (751); Private Equity has far fewer (~1,070) but an ~18x/~200x larger median ticket ($65M)"~~ | — | — | ❌ **Rejected** — Private Equity actually has *more* disclosed deals (1,074) than Seed (751); the $65M median belongs to Series D, not Private Equity; superseded by claim #11 |
-| 11 | "Private Equity" is labeled on more disclosed deals than Seed (1,074 vs. 751) and carries ~79% of all disclosed funding (~$26.9B), despite a modest $6.0M median ticket — likely a broad catch-all label in the source data, not literal buyout PE | `funding_by_stage()` | 2015-2019, disclosed only | ✅ Yes |
+| 11 | "Private Equity" is labeled on more disclosed deals than Seed (1,070 vs. 751) and carries ~79% of all disclosed funding (~$25.8B), despite a modest $5.9M median ticket — likely a broad catch-all label in the source data, not literal buyout PE | `funding_by_stage()` | 2015-2019, disclosed only | ✅ Yes |
 | 12 | Within the Series A→D progression specifically, median ticket grows from $3.5M (Series A) to $65.0M (Series D), an ~18x gap | `funding_by_stage()` | 2015-2019, disclosed only | ✅ Yes |
 | 13 | Ola has the most recorded events (13: `Ola Cabs` 8, `Ola` 4, `Olacabs` 1), ahead of OYO Rooms (9) | `repeat_funding_events()` + `STARTUP_ALIASES` | 2015-2019, all recorded events | ✅ Updated after name fixes |
 | 14 | Median time between consecutive recorded events is 288 days (~9-10 months) | `time_between_events()` | 2015-2019, companies with 2+ events | ✅ Updated after name fixes |
@@ -49,10 +49,16 @@ Full detail on each item is below, for anyone who wants to verify a specific num
 
 ## Coverage Check (supersedes earlier trend claims)
 
-Claims 1, 2, 4 and 5 matched the code but not the market. 2019 has only 111
+Claims 1, 2, 4 and 5 matched the code but not the market. 2019 has only 110 startup
 records and none for March. [Tracxn](https://techcrunch.com/?p=1927861) reported $14.5B raised in 2019 (2018: $10.6B), and [Inc42](https://inc42.com/?p=186548) reported $12.7B over 766 deals.
 Matching a number to a function does not show that the data is complete.
 The replacement wording for claim 3 below is also withdrawn.
+
+## Non-Startup Rows
+
+Five rows (True North, Alteria Capital, pi Ventures, Epiq Capital, Edelweiss)
+are investment or established financial firms. They are flagged `is_startup = False`
+and excluded. This lowered Mumbai's share from about 15% to 11.5%.
 
 ## Summary of Rejected/Corrected Claims
 

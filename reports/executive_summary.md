@@ -21,24 +21,24 @@ project's own earlier conclusions.
 ## Key Findings
 
 **1. This data cannot show whether the market grew or shrank.** Records fall
-from 936 (2015) to 111 (2019), with none for March 2019. [Tracxn](https://techcrunch.com/?p=1927861) reported $14.5B raised in 2019 (2018: $10.6B), and [Inc42](https://inc42.com/?p=186548) reported $12.7B over 766 deals.
+from 936 (2015) to 110 (2019), with none for March 2019. [Tracxn](https://techcrunch.com/?p=1927861) reported $14.5B raised in 2019 (2018: $10.6B), and [Inc42](https://inc42.com/?p=186548) reported $12.7B over 766 deals.
 The drop reflects uneven source coverage, not the market. Yearly figures
 in this project describe the captured records only.
 
 **2. E-Commerce's #1 ranking by total funding is concentrated, not broad.**
-It has the highest disclosed total (~$10.2B) and mean-to-median ratio (16.4x,
+It has the highest disclosed total (~$10.2B) and mean-to-median ratio (16.3x,
 among sectors with 15+ disclosed deals). Its top 5 deals make up about 66%.
 
-**3. Bengaluru leads, but Delhi NCR is close.** Bengaluru has 38% of
-disclosed funding, Delhi NCR 30% and Mumbai 15%. For E-Commerce (six Indian
-regions) Bengaluru has 56%, or 40% without the largest deal. FinTech's 87% in
+**3. Bengaluru leads, but Delhi NCR is close.** Bengaluru has 39.9% of
+disclosed funding, Delhi NCR 31.5% and Mumbai 11.5%. For E-Commerce (six Indian
+regions) Bengaluru has 56%, or 41% without the largest deal. FinTech's 87% in
 NCR falls to 18% without one $1B Paytm round.
 
 **4. "Private Equity" dominates disclosed capital in a way that contradicts
 the usual funding-stage narrative.** Records labeled "Private Equity" have
-*more* disclosed deals than Seed Funding (1,074 vs. 751) and account for
-roughly 79% of all disclosed funding in this window (~$26.9B) — yet carry a
-modest $6.0M median ticket, well below Series C ($50.0M) or Series D ($65.0M).
+*more* disclosed deals than Seed Funding (1,070 vs. 751) and account for
+roughly 79% of all disclosed funding in this window (~$25.8B) — yet carry a
+modest $5.9M median ticket, well below Series C ($50.0M) or Series D ($65.0M).
 This is a strong signal that "Private Equity" functions as a broad catch-all
 label in the source data for late-stage or growth rounds, rather than a
 literal buyout-style PE classification, and should be read with that caveat.
@@ -89,6 +89,8 @@ be claimed from this source (Insight #1).
 
 ## Limitations
 
+- True North, Alteria Capital, pi Ventures, Epiq Capital and Edelweiss appear
+  in the source but are not startups; they are excluded from the analysis.
 - Source coverage is very uneven across years. All-period shares lean towards
   2015-2017, and years cannot be compared as market totals.
 - Funding amount is missing for ~32% of records after cleaning; sector,
