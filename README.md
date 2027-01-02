@@ -95,8 +95,6 @@ These steps matter because several early conclusions in this project turned out 
 **1. The data cannot support a market-trend claim.**
 Records fall from 936 (2015) to 110 (2019), and 2019 has no March records at all. Outside sources show no such collapse: [Tracxn](https://techcrunch.com/?p=1927861) reported $14.5B raised in 2019 (2018: $10.6B), and [Inc42](https://inc42.com/?p=186548) reported $12.7B over 766 deals. The drop reflects what this source captured.
 
-![Source coverage by month](reports/figures/source_coverage_by_month.png)
-
 **2. E-Commerce's #1 sector ranking is concentrated, not broad.**
 E-Commerce has the highest disclosed total (~$10.2B) and the highest mean-to-median ratio (16.3x) among sectors with 15+ disclosed deals. Its top 5 deals make up about 66% of the total.
 
@@ -118,12 +116,6 @@ Investor figures in this project represent **deal participation** — how many r
 
 ## 📊 Visualizations
 
-![Funding Trend 2015–2019](reports/figures/funding_trend_three_panel.png)
-*What the source captured each year. Coverage is uneven, so these are not market trends.*
-
-![Top Funded Sectors](reports/figures/top_sectors.png)
-*Sectors ranked by total disclosed funding, above the 5-deal ranking threshold.*
-
 ![Sector–City Concentration](reports/figures/sector_city_heatmap_normalized.png)
 *Normalized view of where each sector's funding is concentrated by city.*
 
@@ -132,12 +124,6 @@ Investor figures in this project represent **deal participation** — how many r
 
 ![Mean vs. Median by Sector](reports/figures/mean_vs_median_by_sector.png)
 *Outlier sensitivity check — sectors where a few mega-deals skew the average.*
-
-![City-wise Funding](reports/figures/city_wise_funding.png)
-*Total disclosed funding by city.*
-
-![Top Investors](reports/figures/top_investors.png)
-*Investors ranked by deal participation, 2015–2019.*
 
 ![Repeat Funding Events](reports/figures/repeat_funding_events.png)
 *Startups with the most recorded funding events in the window.*
